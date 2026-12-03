@@ -1,17 +1,17 @@
 .h2,
 .h3 {
   color: var(--text-color);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .h2 > a,
 .h3 > a {
   position: relative;
-  line-height: 1.1;
   margin-left: -1px;
   font-weight: inherit;
   color: inherit;
   text-decoration: none;
-  text-wrap: balance;
 }
 
 .h2:hover,

@@ -11,6 +11,7 @@ import Mercantile from "./gallery/Mercantile";
 import CRUD from "./gallery/CRUD";
 import CodePacman from "./gallery/CodePacman";
 import CodeMeme from "./gallery/CodeMeme";
+import Books2025 from "./gallery/Books2025";
 
 interface FigureProps {
   caption: string;
@@ -54,5 +55,6 @@ Figure.Mercantile = Mercantile;
 Figure.CRUD = CRUD;
 Figure.CodePacman = CodePacman;
 Figure.CodeMeme = CodeMeme;
+Figure.Books2025 = Books2025;
 
 export default Figure;
