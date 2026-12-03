@@ -14,10 +14,6 @@ export const StyledImageWrapper = styled.div`
   border-radius: 4px;
   background-color: var(--tag-border-color);
   padding: 4px;
-
-  @media (min-width: 1200px) {
-    max-width: 600px;
-  }
 `;
 
 export const StyledImage = styled(Image)`
