@@ -198,15 +198,10 @@ function EvergreenDescription() {
 }
 
 const StyledP = styled.p`
-  font-size: 0.875rem;
+  font-size: 1rem;
   margin-bottom: 12px;
 
   &:last-child {
     margin-bottom: 0px;
-  }
-
-  @media (min-width: 1200px) {
-    font-size: 1.1rem;
-    margin-bottom: 16px;
   }
 `;
