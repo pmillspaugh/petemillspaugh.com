@@ -1,8 +1,5 @@
-import { useState } from "react";
 import Link from "next/link";
-import Code from "@/components/Code";
 import CommandBar from "@/components/CommandBar";
-import NewsletterHoneypot from "@/components/NewsletterHoneypot";
 import VisuallyHidden from "@/components/VisuallyHidden";
 import useIsWindowsOrFirefox from "@/hooks/useIsWindowsOrFirefox.hook";
 import styles from "./Home.module.css";
@@ -17,19 +14,19 @@ export default function Home({ numPosts }) {
       <p className={styles.p}>
         I’m writing a <a href="https://dotcom.press">book</a> about internet
         domains and working at <a href="https://val.town">val.town</a>. This is
-        my digital garden (
+        my digital garden (my{" "}
         <em>
-          my <Link href="/about#garden">what</Link>?
+          <Link href="/about#garden">what</Link>?
         </em>
         ). Welcome! Contact me at pete@petemillspaugh.com.
       </p>
 
       <h2 className={styles.h2}>Writing</h2>
       <p className={styles.p}>
-        There are {numPosts} pieces of writing planted in{" "}
+        There are {numPosts} things planted in{" "}
         <Link href="/garden">the garden</Link>—
-        {isWindowsOrFirefox ? "ctrl" : "cmd"}+k to search. Here’s a sampling of
-        my work from the garden, <em>WIRED</em> magazine, and elsewhere.
+        {isWindowsOrFirefox ? "ctrl" : "cmd"}+k to search. Here’s a selection
+        from the garden, <em>WIRED</em> magazine, and elsewhere.
       </p>
 
       <h3 className={styles.h3}>Domains</h3>
@@ -41,8 +38,8 @@ export default function Home({ numPosts }) {
           <em>(WIRED)</em>
         </li>
         <li>
-          <a href="https://dotcom.press/history-of-domains">
-            A brief history of domains
+          <a href="https://www.dotcom.press/archive/going-once-going-twice">
+            Going once, going twice
           </a>{" "}
         </li>
         <li>
@@ -51,7 +48,7 @@ export default function Home({ numPosts }) {
           </a>
         </li>
         <li>
-          <a href="https://dotcom.press/tld-wiki">TLD Wiki</a>
+          <a href="https://dotcom.press/tld-wiki">Top-level domain wiki</a>
         </li>
       </ul>
 
@@ -70,20 +67,14 @@ export default function Home({ numPosts }) {
           <a href="https://weeksofyour.life">Weeks of your life</a>
         </li>
         <li>
-          <Link href="/malleable-garden">A malleable garden</Link>
-        </li>
-        <li>
           <Link href="/edison-bulb">Edison bulb</Link>
-        </li>
-        <li>
-          <Link href="/cultivating-emails">Cultivating email</Link>
         </li>
       </ul>
 
-      <h3 className={styles.h3}>Concepts and such</h3>
+      <h3 className={styles.h3}>Concepts</h3>
       <ul className={styles.ul}>
         <li>
-          <Link href="/unhurried-ambition">Unhurried ambition</Link>
+          <Link href="/my-next-next-next-job">My next, next, next job</Link>
         </li>
         <li>
           <Link href="/present-you">Present you</Link>
@@ -92,18 +83,23 @@ export default function Home({ numPosts }) {
           <Link href="/think-small">Think small</Link>
         </li>
         <li>
-          <Link href="/words">Shwords</Link>
-        </li>
-        <li>
           <Link href="/editorial-rigor">Editorial rigor</Link>
         </li>
+      </ul>
+
+      <h3 className={styles.h3}>Lists</h3>
+      <ul className={styles.ul}>
         <li>
-          <Link href="/my-next-next-next-job">My next, next, next job</Link>
+          <Link href="/books">Books</Link>
         </li>
         <li>
-          <Link href="/write-your-book-like-youd-run-a-startup">
-            Write your book like you’d run a startup
-          </Link>
+          <Link href="/words">Words</Link>
+        </li>
+        <li>
+          <Link href="/shwords">Shwords</Link>
+        </li>
+        <li>
+          <Link href="/talks">Talks</Link>
         </li>
       </ul>
 
@@ -112,74 +108,25 @@ export default function Home({ numPosts }) {
         Subscribe to read <Link href="/garden?formats=Clipping">clippings</Link>{" "}
         from the garden every ~few months.
       </p>
-
-      <Newsletter />
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/petemillspaugh"
+        method="post"
+        className={styles.form}
+      >
+        <VisuallyHidden>
+          <label htmlFor="email">Email</label>
+        </VisuallyHidden>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Email"
+          required={true}
+        />
+        <button type="submit">Subscribe</button>
+      </form>
 
       <CommandBar />
     </div>
   );
 }
-
-const Newsletter = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setLoading(true);
-
-    const formData = new FormData(e.currentTarget);
-
-    const response = await fetch("https://garden.val.run/send-verification", {
-      method: "POST",
-      body: formData,
-    });
-
-    const { success } = await response.json();
-    if (success) {
-      setLoading(false);
-      setSuccess(true);
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className={styles.form}>
-      {success ? (
-        <p className={styles.confirm}>Check your email to confirm. Thanks!</p>
-      ) : (
-        <>
-          <VisuallyHidden>
-            <label htmlFor="name">First name</label>
-          </VisuallyHidden>
-          <input
-            id="name"
-            name="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            type="text"
-            placeholder="First name"
-            required={true}
-          />
-          <NewsletterHoneypot />
-          <VisuallyHidden>
-            <label htmlFor="email">Email</label>
-          </VisuallyHidden>
-          <input
-            id="email"
-            name="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            type="email"
-            placeholder="Email"
-            required={true}
-          />
-          <button type="submit" disabled={loading || success}>
-            Subscribe
-          </button>
-        </>
-      )}
-    </form>
-  );
-};
