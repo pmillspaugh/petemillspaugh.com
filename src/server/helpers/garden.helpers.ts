@@ -48,8 +48,8 @@ export async function getPostData(slug: string) {
 
   const subdirs = readdirSync(POSTS_DIR);
   for (const subdir of subdirs) {
-    const match = readdirSync(join(POSTS_DIR, subdir)).find((path) =>
-      path.includes(slug),
+    const match = readdirSync(join(POSTS_DIR, subdir)).find(
+      (path) => path === `${slug}.mdx`,
     );
 
     if (match) {
