@@ -18,8 +18,8 @@ const StyledCode = styled.code`
 
   a > & {
     color: var(--link-text-color);
-    border-bottom-right-radius: 0px;
-    border-bottom-left-radius: 0px;
+    border-bottom-right-radius: 2px;
+    border-bottom-left-radius: 2px;
     box-shadow: 0px 1.5px 0px var(--link-text-color);
   }
 
