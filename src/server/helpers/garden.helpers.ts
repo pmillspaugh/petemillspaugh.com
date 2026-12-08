@@ -48,8 +48,8 @@ export async function getPostData(slug: string) {
 
   const subdirs = readdirSync(POSTS_DIR);
   for (const subdir of subdirs) {
-    const match = readdirSync(join(POSTS_DIR, subdir)).find((path) =>
-      path.includes(slug),
+    const match = readdirSync(join(POSTS_DIR, subdir)).find(
+      (path) => path === `${slug}.mdx`,
     );
 
     if (match) {
@@ -107,7 +107,15 @@ async function getBacklinks(slug: string) {
 
       const fileBuffer = readFileSync(join(POSTS_DIR, subdir, filename));
       const fileString = fileBuffer.toString();
-      if (fileString.includes(`/${slug}`)) {
+      const escapedSlug = slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const markdownLink = new RegExp(
+        `\\]\\(\\s*<?/${escapedSlug}(?:[?#][^\\s)>]*)?>?(?:\\s+[^)]*)?\\)`,
+      );
+      const jsxLink = new RegExp(
+        `\\bhref\\s*=\\s*(["'])/${escapedSlug}(?:[?#][^"']*)?\\1`,
+      );
+
+      if (markdownLink.test(fileString) || jsxLink.test(fileString)) {
         const backlinkMetadata = (
           await serialize(fileString, { parseFrontmatter: true })
         ).frontmatter as unknown as PostMetadata;

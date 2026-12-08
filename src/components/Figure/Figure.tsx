@@ -12,6 +12,8 @@ import CRUD from "./gallery/CRUD";
 import CodePacman from "./gallery/CodePacman";
 import CodeMeme from "./gallery/CodeMeme";
 import Books2025 from "./gallery/Books2025";
+import Elephant from "./gallery/Elephant";
+import Monkey from "./gallery/Monkey";
 
 interface FigureProps {
   caption: string;
@@ -56,5 +58,7 @@ Figure.CRUD = CRUD;
 Figure.CodePacman = CodePacman;
 Figure.CodeMeme = CodeMeme;
 Figure.Books2025 = Books2025;
+Figure.Elephant = Elephant;
+Figure.Monkey = Monkey;
 
 export default Figure;
