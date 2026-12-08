@@ -63,9 +63,6 @@ const Footer = () => {
                   <StyledLink href="/art">Art</StyledLink>
                 </li>
                 <li>
-                  <StyledLink href="/wishlist">Wishlist</StyledLink>
-                </li>
-                <li>
                   <StyledExternalLink href="https://dotcom.press/tld-wiki">
                     TLD wiki
                   </StyledExternalLink>

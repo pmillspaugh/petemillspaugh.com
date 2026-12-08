@@ -26,11 +26,6 @@ const Nav = ({ handleClick }) => {
           </StyledNavLink>
         </li>
         <li>
-          <StyledNavLink href="/wishlist" onClick={handleClick}>
-            Wishlist
-          </StyledNavLink>
-        </li>
-        <li>
           <StyledNavLink href="/blogroll" onClick={handleClick}>
             Blogroll
           </StyledNavLink>
