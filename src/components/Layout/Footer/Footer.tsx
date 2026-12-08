@@ -51,16 +51,18 @@ const Footer = () => {
             <StyledRightColumn>
               <StyledNavUl>
                 <li>
+                  <StyledExternalLink href="https://dotcom.press">
+                    Book
+                  </StyledExternalLink>
+                </li>
+                <li>
                   <StyledLink href="/about">About</StyledLink>
                 </li>
                 <li>
                   <StyledLink href="/bookshelf">Bookshelf</StyledLink>
                 </li>
                 <li>
-                  <StyledLink href="/talks">Talks</StyledLink>
-                </li>
-                <li>
-                  <StyledLink href="/art">Art</StyledLink>
+                  <StyledLink href="/talks">Talking</StyledLink>
                 </li>
                 <li>
                   <StyledExternalLink href="https://dotcom.press/tld-wiki">
