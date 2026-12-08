@@ -1,8 +1,5 @@
-import { useState } from "react";
 import Link from "next/link";
-import Code from "@/components/Code";
 import CommandBar from "@/components/CommandBar";
-import NewsletterHoneypot from "@/components/NewsletterHoneypot";
 import VisuallyHidden from "@/components/VisuallyHidden";
 import useIsWindowsOrFirefox from "@/hooks/useIsWindowsOrFirefox.hook";
 import styles from "./Home.module.css";
@@ -112,74 +109,25 @@ export default function Home({ numPosts }) {
         Subscribe to read <Link href="/garden?formats=Clipping">clippings</Link>{" "}
         from the garden every ~few months.
       </p>
-
-      <Newsletter />
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/petemillspaugh"
+        method="post"
+        className={styles.form}
+      >
+        <VisuallyHidden>
+          <label htmlFor="email">Email</label>
+        </VisuallyHidden>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          placeholder="Email"
+          required={true}
+        />
+        <button type="submit">Subscribe</button>
+      </form>
 
       <CommandBar />
     </div>
   );
 }
-
-const Newsletter = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [loading, setLoading] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setLoading(true);
-
-    const formData = new FormData(e.currentTarget);
-
-    const response = await fetch("https://garden.val.run/send-verification", {
-      method: "POST",
-      body: formData,
-    });
-
-    const { success } = await response.json();
-    if (success) {
-      setLoading(false);
-      setSuccess(true);
-    }
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className={styles.form}>
-      {success ? (
-        <p className={styles.confirm}>Check your email to confirm. Thanks!</p>
-      ) : (
-        <>
-          <VisuallyHidden>
-            <label htmlFor="name">First name</label>
-          </VisuallyHidden>
-          <input
-            id="name"
-            name="name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            type="text"
-            placeholder="First name"
-            required={true}
-          />
-          <NewsletterHoneypot />
-          <VisuallyHidden>
-            <label htmlFor="email">Email</label>
-          </VisuallyHidden>
-          <input
-            id="email"
-            name="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            type="email"
-            placeholder="Email"
-            required={true}
-          />
-          <button type="submit" disabled={loading || success}>
-            Subscribe
-          </button>
-        </>
-      )}
-    </form>
-  );
-};

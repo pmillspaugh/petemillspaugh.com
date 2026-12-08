@@ -51,6 +51,7 @@
 }
 
 .form {
+  max-width: 552px;
   position: relative;
   display: flex;
   flex-direction: column;
