@@ -11,6 +11,7 @@ import Ol from "./Ol";
 import Ul from "./Ul";
 import Sup from "./Sup";
 import Hr from "./Hr";
+import Highlight from "./Highlight";
 
 import AudioSwitch from "./AudioSwitch";
 import Callout from "./Callout";
@@ -33,6 +34,7 @@ export const components = {
   hr: Hr,
   // custom components
   Sup,
+  Highlight,
   AudioSwitch,
   Callout,
   Details,
