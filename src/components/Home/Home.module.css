@@ -16,7 +16,7 @@
 .p {
   font-size: clamp(1rem, 4vw, 1.25rem);
   line-height: 1.75;
-  margin-bottom: 1em;
+  margin-block: 1em;
   text-wrap: pretty;
 }
 
