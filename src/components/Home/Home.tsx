@@ -90,7 +90,7 @@ export default function Home({ numPosts }) {
       <h3 className={styles.h3}>Lists</h3>
       <ul className={styles.ul}>
         <li>
-          <Link href="/books">Books</Link>
+          <Link href="/bookshelf">Books</Link>
         </li>
         <li>
           <Link href="/words">Words</Link>
